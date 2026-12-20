@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const request = require('supertest');
 const { app, Expense } = require('../src/app');
 
-beforeAll(() => mongoose.connect(process.env.MONGO_URL || 'mongodb://localhost:27017/expenses_test'));
+beforeAll(() => mongoose.connect(process.env.MONGO_URL || 'mongodb://localhost:27017/expenses_test', { runtimeAdapters: { os: require('os') } }));
 afterEach(() => Expense.deleteMany({}));
 afterAll(() => mongoose.disconnect());
 
