@@ -32,7 +32,7 @@ permissions:
 jobs:
   base:
     if: github.event_name == 'workflow_dispatch' && inputs.pipeline == 'base'
-    uses: tfm-secdevops-unir/secdevops-pipeline/.github/workflows/base.yml@160b649b36e8347408f491eac5c883c5e3925700
+    uses: tfm-secdevops-unir/secdevops-pipeline/.github/workflows/base.yml@cf28727fc257efd316ad1f1417053c4d3c71cff5
     with:
       proyectos-node: '["backend","frontend"]'
       imagenes: '["backend","frontend"]'
@@ -40,7 +40,7 @@ jobs:
 
   seguro:
     if: github.event_name != 'workflow_dispatch' || inputs.pipeline == 'seguro'
-    uses: tfm-secdevops-unir/secdevops-pipeline/.github/workflows/seguro.yml@160b649b36e8347408f491eac5c883c5e3925700
+    uses: tfm-secdevops-unir/secdevops-pipeline/.github/workflows/seguro.yml@cf28727fc257efd316ad1f1417053c4d3c71cff5
     permissions:
       contents: read
       id-token: write
